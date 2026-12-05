@@ -38,7 +38,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Yasin Adnan — Portfolio" }
+      { title: "Yasin Adnan — Android App & Web Developer, Bangladesh" },
+      { name: "description", content: "Yasin Adnan — Bangladesh-based Android & web developer. Video editing, graphics design, PixelLab posters, AI video & Islamic design." }
     ],
     links: [{ rel: "stylesheet", href: appCss }],
   }),
