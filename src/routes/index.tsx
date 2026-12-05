@@ -22,16 +22,16 @@ export const Route = createFileRoute("/")({
     const fallbackImg =
       "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/dc22ae3c-5d56-4490-aa63-2b9e34fa8f3c/id-preview-f844324e--41c6e9a7-e19e-4b74-b3b8-6e604c679875.lovable.app-1778492174548.png";
     return {
-      ogTitle: data?.og_title ?? "Yasin Adnan — Portfolio",
-      ogDescription: data?.og_description ?? "Personal portfolio of Yasin Adnan.",
+      ogTitle: data?.og_title ?? "Yasin Adnan — Android App & Web Developer, Bangladesh",
+      ogDescription: data?.og_description ?? "Yasin Adnan — Bangladesh-based Android & web developer. Video editing, graphics design, PixelLab posters, AI video & Islamic design.",
       ogImage: data?.og_image || data?.avatar_url || fallbackImg,
     };
   },
   head: ({ loaderData }) => {
-    const t = loaderData?.ogTitle ?? "Yasin Adnan — Portfolio";
-    const d = loaderData?.ogDescription ?? "Personal portfolio of Yasin Adnan.";
+    const t = loaderData?.ogTitle ?? "Yasin Adnan — Android App & Web Developer, Bangladesh";
+    const d = loaderData?.ogDescription ?? "Yasin Adnan — Bangladesh-based Android & web developer. Video editing, graphics design, PixelLab posters, AI video & Islamic design.";
     const img = loaderData?.ogImage;
-    const url = "https://yasin-os-portfolio.vercel.app/";
+    const url = "https://yasin.bro.bd/";
     return {
       meta: [
         { title: t },
