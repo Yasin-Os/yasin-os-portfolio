@@ -11,6 +11,7 @@ export const Route = createFileRoute("/contact")({
       { property: "og:title", content: "Contact — Yasin Adnan" },
       { property: "og:description", content: "Get in touch — contact info rendered from a JSON object." },
     ],
+    links: [{ rel: "canonical", href: "https://yasin.bro.bd/contact" }],
   }),
   component: Contact,
 });

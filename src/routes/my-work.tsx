@@ -18,6 +18,7 @@ export const Route = createFileRoute("/my-work")({
       { property: "og:title", content: "My Work — Yasin Adnan" },
       { property: "og:description", content: "Websites, apps, graphics, video, audio — everything I create." },
     ],
+    links: [{ rel: "canonical", href: "https://yasin.bro.bd/my-work" }],
   }),
   component: MyWork,
 });

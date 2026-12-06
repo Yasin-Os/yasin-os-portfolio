@@ -10,6 +10,7 @@ export const Route = createFileRoute("/about")({
       { property: "og:title", content: "About — Yasin Adnan" },
       { property: "og:description", content: "About me — rendered as a JSON object in a macOS-style code window." },
     ],
+    links: [{ rel: "canonical", href: "https://yasin.bro.bd/about" }],
   }),
   component: About,
 });
