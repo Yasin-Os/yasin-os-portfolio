@@ -4,7 +4,7 @@ import { toast } from "sonner";
 import { Copy, ExternalLink, Facebook, Twitter, MessageCircle, Send, Eye, Globe, Save, Image as ImageIcon } from "lucide-react";
 import { Field, inputCls } from "./ProfileSection";
 
-const SITE_URL = "https://yasin-os.lovable.app";
+const SITE_URL = "https://yasin.bro.bd";
 
 export function ShareSection() {
   const [id, setId] = useState<string | null>(null);
@@ -118,7 +118,7 @@ export function ShareSection() {
           )}
           <div className="p-3">
             <p className="text-[11px] uppercase tracking-wider text-muted-foreground flex items-center gap-1">
-              <Globe size={10} /> yasin-os.lovable.app
+              <Globe size={10} /> yasin.bro.bd
             </p>
             <p className="text-sm font-semibold mt-0.5 line-clamp-2">{title || "Yasin Adnan — Portfolio"}</p>
             <p className="text-xs text-muted-foreground mt-0.5 line-clamp-2">{description || "Personal portfolio."}</p>
