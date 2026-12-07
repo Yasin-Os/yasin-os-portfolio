@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { PROFILE_QUERY_KEY } from "@/lib/profile";
 import { toast } from "sonner";
 import { Copy, ExternalLink, Facebook, Twitter, MessageCircle, Send, Eye, Globe, Save, Image as ImageIcon } from "lucide-react";
 import { Field, inputCls } from "./ProfileSection";
@@ -7,6 +9,7 @@ import { Field, inputCls } from "./ProfileSection";
 const SITE_URL = "https://yasin.bro.bd";
 
 export function ShareSection() {
+  const queryClient = useQueryClient();
   const [id, setId] = useState<string | null>(null);
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
@@ -43,7 +46,10 @@ export function ShareSection() {
       .eq("id", id);
     setSaving(false);
     if (error) toast.error(error.message);
-    else toast.success("OG share info saved");
+    else {
+      await queryClient.invalidateQueries({ queryKey: PROFILE_QUERY_KEY });
+      toast.success("OG share info saved");
+    }
   };
 
   const copy = async (text: string, label = "Copied") => {
