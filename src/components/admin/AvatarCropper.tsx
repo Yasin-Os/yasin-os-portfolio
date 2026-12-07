@@ -49,6 +49,9 @@ export function AvatarCropper({ open, imageSrc, onClose, onCropped }: Props) {
       const { error } = await supabase.storage.from("media").upload(path, blob, {
         upsert: false,
         contentType: "image/jpeg",
+        // Long browser/CDN cache: avatar paths are timestamped + unique, so a
+        // 1-year TTL can never serve a stale avatar. (Supabase default is 3600s.)
+        cacheControl: "31536000",
       });
       if (error) throw error;
       const { data: pub } = supabase.storage.from("media").getPublicUrl(path);
