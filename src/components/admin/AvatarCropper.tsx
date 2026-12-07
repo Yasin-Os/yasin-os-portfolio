@@ -1,6 +1,8 @@
 import { useCallback, useState } from "react";
 import Cropper, { type Area } from "react-easy-crop";
 import { supabase } from "@/integrations/supabase/client";
+import { CACHE_CONTROL_IMMUTABLE_SECONDS, MEDIA_SLOTS } from "@/lib/media";
+import { encodeCanvasPreferredFormat, type EncodedCanvasResult } from "@/lib/image-optimize";
 import { toast } from "sonner";
 import { Loader2, X, ZoomIn, ZoomOut } from "lucide-react";
 
@@ -11,7 +13,7 @@ type Props = {
   onCropped: (publicUrl: string) => void;
 };
 
-async function getCroppedBlob(src: string, area: Area): Promise<Blob> {
+async function getCroppedImage(src: string, area: Area): Promise<EncodedCanvasResult> {
   const img = await new Promise<HTMLImageElement>((res, rej) => {
     const i = new Image();
     i.crossOrigin = "anonymous";
@@ -19,15 +21,16 @@ async function getCroppedBlob(src: string, area: Area): Promise<Blob> {
     i.onerror = rej;
     i.src = src;
   });
-  const size = Math.min(area.width, area.height);
+  const sourceSize = Math.min(area.width, area.height);
+  const outputSize = Math.max(1, Math.min(Math.round(sourceSize), MEDIA_SLOTS.avatar.maxWidth));
   const canvas = document.createElement("canvas");
-  canvas.width = size;
-  canvas.height = size;
+  canvas.width = outputSize;
+  canvas.height = outputSize;
   const ctx = canvas.getContext("2d")!;
-  ctx.drawImage(img, area.x, area.y, area.width, area.height, 0, 0, size, size);
-  return new Promise<Blob>((res, rej) =>
-    canvas.toBlob((b) => (b ? res(b) : rej(new Error("Failed to crop"))), "image/jpeg", 0.92)
-  );
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(img, area.x, area.y, area.width, area.height, 0, 0, outputSize, outputSize);
+  return encodeCanvasPreferredFormat(canvas, { webpQuality: 0.84, jpegQuality: 0.88 });
 }
 
 export function AvatarCropper({ open, imageSrc, onClose, onCropped }: Props) {
@@ -44,11 +47,13 @@ export function AvatarCropper({ open, imageSrc, onClose, onCropped }: Props) {
     if (!area) return;
     setBusy(true);
     try {
-      const blob = await getCroppedBlob(imageSrc, area);
-      const path = `avatars/${Date.now()}_cropped.jpg`;
+      const { blob, contentType, extension } = await getCroppedImage(imageSrc, area);
+      const path = `avatars/${Date.now()}_cropped.${extension}`;
       const { error } = await supabase.storage.from("media").upload(path, blob, {
         upsert: false,
-        contentType: "image/jpeg",
+        contentType,
+        // Timestamped unique path: safe for 1-year browser/CDN caching (replaces 3600s default).
+        cacheControl: CACHE_CONTROL_IMMUTABLE_SECONDS,
       });
       if (error) throw error;
       const { data: pub } = supabase.storage.from("media").getPublicUrl(path);

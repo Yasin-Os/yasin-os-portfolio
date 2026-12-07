@@ -12,7 +12,8 @@ import { TypingCycle } from "@/components/TypingCycle";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/components/ui/carousel";
 import { Video, Palette, AudioLines, Code2, Smartphone, Sparkles, GraduationCap, BookOpen } from "lucide-react";
-import defaultAvatar from "@/assets/default-avatar.png";
+import { ResponsivePicture } from "@/components/ResponsivePicture";
+import { DEFAULT_AVATAR_SOURCES } from "@/lib/default-avatar";
 
 export const Route = createFileRoute("/")({
   loader: async () => {
@@ -83,7 +84,7 @@ function Index() {
   }, []);
 
   const name = profile?.name ?? "Yasin Adnan";
-  const avatar = profile?.avatar_url || defaultAvatar;
+  const avatar = profile?.avatar_url || DEFAULT_AVATAR_SOURCES;
   const badge = profile?.title?.trim() || "Tech Enthusiast";
   const nameParts = name.trim().split(/\s+/);
   const firstName = nameParts.length > 1 ? nameParts.slice(0, -1).join(" ") : name;
@@ -97,8 +98,9 @@ function Index() {
         <div className="relative animate-scale-in">
           <div className="absolute -inset-8 rounded-full bg-gradient-to-br from-primary/30 to-accent/30 blur-3xl" />
           <div className="relative w-60 h-60 sm:w-72 sm:h-72 lg:w-80 lg:h-80 rounded-full overflow-hidden glow-ring animate-float">
-            <img
+            <ResponsivePicture
               src={avatar}
+              slot="avatar"
               alt={name}
               width={640}
               height={640}
