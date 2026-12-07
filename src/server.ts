@@ -71,10 +71,32 @@ export default {
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      return withPublicCache(request, await normalizeCatastrophicSsrResponse(response));
     } catch (error) {
       console.error(error);
       return brandedErrorResponse();
     }
   },
 };
+
+// Cache public HTML pages on the CDN for 60s (stale-while-revalidate 300s)
+// so repeat visits don't hit the serverless function every time.
+// Scoped narrowly: GET 200 HTML responses only, never /admin or /login,
+// and never any response that sets a cookie (authenticated content).
+function withPublicCache(request: Request, response: Response): Response {
+  if (request.method !== "GET") return response;
+  const url = new URL(request.url);
+  if (url.pathname === "/admin" || url.pathname.startsWith("/admin/")) return response;
+  if (url.pathname === "/login" || url.pathname.startsWith("/login/")) return response;
+  if (response.status !== 200) return response;
+  if (response.headers.has("set-cookie")) return response;
+  const contentType = response.headers.get("content-type") ?? "";
+  if (!contentType.includes("text/html")) return response;
+  const headers = new Headers(response.headers);
+  headers.set("Cache-Control", "public, max-age=60, stale-while-revalidate=300");
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
