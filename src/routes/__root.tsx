@@ -41,7 +41,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Yasin Adnan — Android App & Web Developer, Bangladesh" },
       { name: "description", content: "Yasin Adnan — Bangladesh-based Android & web developer. Video editing, graphics design, PixelLab posters, AI video & Islamic design." }
     ],
-    links: [{ rel: "stylesheet", href: appCss }],
+    links: [
+      { rel: "stylesheet", href: appCss },
+      {
+        rel: "alternate",
+        type: "application/rss+xml",
+        title: "Yasin Adnan — Methods & Tutorials RSS",
+        href: "https://yasin.bro.bd/rss.xml",
+      },
+    ],
   }),
   shellComponent: RootShell,
   component: RootComponent,

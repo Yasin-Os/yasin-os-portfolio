@@ -5,7 +5,7 @@ export const PUBLIC_HTML_CACHE_CONTROL = "public, max-age=0, s-maxage=300, stale
 
 // Explicit allowlist of public, non-personalised pages.
 // /admin, /login and /api/* are never cached, regardless of this list.
-const PUBLIC_CACHEABLE_PATHS = new Set(["/", "/about", "/contact", "/my-work"]);
+const PUBLIC_CACHEABLE_PATHS = new Set(["/", "/about", "/contact", "/my-work", "/work", "/methods"]);
 
 /** True only for a public GET 200 HTML response with no cookies/auth involved. */
 export function isPublicCacheableHtml(request: Request, response: Response): boolean {

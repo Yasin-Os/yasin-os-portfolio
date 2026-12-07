@@ -5,12 +5,14 @@ import { useTheme } from "@/lib/theme";
 
 type NavLink =
   | { kind: "section"; label: string; hash: string }
-  | { kind: "route"; label: string; to: "/about" | "/contact" };
+  | { kind: "route"; label: string; to: "/about" | "/contact" | "/work" | "/methods" };
 
 const links: NavLink[] = [
   { kind: "section", label: "Home", hash: "top" },
   { kind: "section", label: "Who Am I", hash: "who-am-i" },
   { kind: "section", label: "My Work", hash: "my-work" },
+  { kind: "route", label: "Flagship Apps", to: "/work" },
+  { kind: "route", label: "Methods", to: "/methods" },
   { kind: "route", label: "About", to: "/about" },
   { kind: "route", label: "Contact", to: "/contact" },
 ];
