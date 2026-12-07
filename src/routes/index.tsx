@@ -1,5 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import profileFallback from "@/data/profile-fallback.json";
 import Autoplay from "embla-carousel-autoplay";
 import { supabase } from "@/integrations/supabase/client";
 import { VisualJourney } from "@/components/VisualJourney";
@@ -14,17 +16,33 @@ import defaultAvatar from "@/assets/default-avatar.png";
 
 export const Route = createFileRoute("/")({
   loader: async () => {
-    const { data } = await supabase
-      .from("profile")
-      .select("og_title, og_description, og_image, avatar_url")
-      .limit(1)
-      .maybeSingle();
+    // Primary source: live Supabase row. If the query fails or returns
+    // nothing (e.g. the free-tier project is paused), fall back to the
+    // static snapshot in src/data/profile-fallback.json so the page still
+    // renders with correct title/meta instead of generic defaults.
+    let data: {
+      og_title: string | null;
+      og_description: string | null;
+      og_image: string | null;
+      avatar_url: string | null;
+    } | null = null;
+    try {
+      const res = await supabase
+        .from("profile")
+        .select("og_title, og_description, og_image, avatar_url")
+        .limit(1)
+        .maybeSingle();
+      data = res.data;
+    } catch {
+      data = null;
+    }
+    const row = data ?? profileFallback;
     const fallbackImg =
       "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/dc22ae3c-5d56-4490-aa63-2b9e34fa8f3c/id-preview-f844324e--41c6e9a7-e19e-4b74-b3b8-6e604c679875.lovable.app-1778492174548.png";
     return {
-      ogTitle: data?.og_title ?? "Yasin Adnan — Android App & Web Developer, Bangladesh",
-      ogDescription: data?.og_description ?? "Yasin Adnan — Bangladesh-based Android & web developer. Video editing, graphics design, PixelLab posters, AI video & Islamic design.",
-      ogImage: data?.og_image || data?.avatar_url || fallbackImg,
+      ogTitle: row.og_title ?? "Yasin Adnan — Android App & Web Developer, Bangladesh",
+      ogDescription: row.og_description ?? "Yasin Adnan — Bangladesh-based Android & web developer. Video editing, graphics design, PixelLab posters, AI video & Islamic design.",
+      ogImage: row.og_image || row.avatar_url || fallbackImg,
     };
   },
   head: ({ loaderData }) => {
@@ -75,17 +93,22 @@ type Profile = {
 };
 
 function Index() {
-  const [profile, setProfile] = useState<Profile | null>(null);
+  const { data: profile } = useQuery({
+    queryKey: ["profile"],
+    queryFn: async () => {
+      const { data } = await supabase
+        .from("profile")
+        .select("name, title, bio, avatar_url, typing_arabic, typing_bangla, who_focus, who_personality, who_favourite_book, who_interests")
+        .limit(1)
+        .maybeSingle();
+      return (data ?? null) as Profile | null;
+    },
+    staleTime: 5 * 60 * 1000,
+  });
   const [contactHref, setContactHref] = useState<string | null>(null);
   useScrollReveal();
 
   useEffect(() => {
-    supabase
-      .from("profile")
-      .select("name, title, bio, avatar_url, typing_arabic, typing_bangla, who_focus, who_personality, who_favourite_book, who_interests")
-      .limit(1)
-      .maybeSingle()
-      .then(({ data }) => { if (data) setProfile(data as Profile); });
     supabase
       .from("contact_entries")
       .select("href")
