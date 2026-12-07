@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Copy, ExternalLink, Facebook, Twitter, MessageCircle, Send, Eye, Globe, Save, Image as ImageIcon } from "lucide-react";
@@ -7,6 +8,7 @@ import { Field, inputCls } from "./ProfileSection";
 const SITE_URL = "https://yasin.bro.bd";
 
 export function ShareSection() {
+  const queryClient = useQueryClient();
   const [id, setId] = useState<string | null>(null);
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
@@ -43,7 +45,12 @@ export function ShareSection() {
       .eq("id", id);
     setSaving(false);
     if (error) toast.error(error.message);
-    else toast.success("OG share info saved");
+    else {
+      toast.success("OG share info saved");
+      // Refresh the cached homepage profile so the new OG data shows
+      // without waiting for the 5-minute staleTime to expire.
+      queryClient.invalidateQueries({ queryKey: ["profile"] });
+    }
   };
 
   const copy = async (text: string, label = "Copied") => {
