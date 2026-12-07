@@ -1,0 +1,38 @@
+/* =========================================================
+   Shared brand tokens (portfolio <-> MyCloud landing bridge)
+   Synced by inlining into Yasin-Os/teledrive/index.html
+   (no cross-origin CSS fetch).
+   ========================================================= */
+:root {
+  /* Core brand palette */
+  --yasin-indigo-h: 244;
+  --yasin-indigo-s: 75%;
+  --yasin-indigo-l: 60%;
+  --yasin-indigo: hsl(244 75% 60%);
+  --yasin-indigo-bright: hsl(244 75% 68%);
+  --yasin-orange: #ff5a1f;
+  --yasin-orange-soft: #ff8a3d;
+  --yasin-blue: #0a8cff;
+  --yasin-cyan: #2ce0ff;
+
+  /* Shared dark surfaces & ink */
+  --yasin-surface-deep: #08070d;
+  --yasin-surface-card: #14121a;
+  --yasin-surface-elevated: #1b1822;
+  --yasin-border-subtle: rgba(255, 255, 255, 0.08);
+  --yasin-ink-primary: #f5f3f9;
+  --yasin-ink-muted: #a9a5b6;
+
+  /* Shared typography stacks */
+  --yasin-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "Inter", system-ui, sans-serif;
+  --yasin-font-bn: "Hind Siliguri", "Noto Sans Bengali", "Siyam Rupali",
+    Kalpurush, FreeSans, "Segoe UI", system-ui, sans-serif;
+  --yasin-font-mono: "SF Mono", "JetBrains Mono", "Menlo", monospace;
+
+  /* Shared radii */
+  --yasin-radius-sm: 0.625rem;
+  --yasin-radius-md: 0.875rem;
+  --yasin-radius-lg: 1.5rem;
+  --yasin-radius-pill: 9999px;
+}

@@ -11,9 +11,10 @@ import { SectionOrbs } from "@/components/SectionOrbs";
 import { TypingCycle } from "@/components/TypingCycle";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/components/ui/carousel";
-import { Video, Palette, AudioLines, Code2, Smartphone, Sparkles, GraduationCap, BookOpen } from "lucide-react";
+import { Video, Palette, AudioLines, Code2, Smartphone, Sparkles, GraduationCap, BookOpen, ArrowRight } from "lucide-react";
 import { ResponsivePicture } from "@/components/ResponsivePicture";
 import { DEFAULT_AVATAR_SOURCES } from "@/lib/default-avatar";
+import { buildPersonJsonLd } from "@/lib/person-jsonld";
 
 export const Route = createFileRoute("/")({
   loader: async () => {
@@ -32,6 +33,7 @@ export const Route = createFileRoute("/")({
     const d = loaderData?.ogDescription ?? "Yasin Adnan — Bangladesh-based Android & web developer. Video editing, graphics design, PixelLab posters, AI video & Islamic design.";
     const img = loaderData?.ogImage;
     const url = "https://yasin.bro.bd/";
+    const personJsonLd = buildPersonJsonLd({ description: d, image: img });
     return {
       meta: [
         { title: t },
@@ -56,6 +58,12 @@ export const Route = createFileRoute("/")({
         { name: "twitter:description", content: d },
       ],
       links: [{ rel: "canonical", href: url }],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
+        },
+      ],
     };
   },
   component: Index,
@@ -290,6 +298,25 @@ function MyWorkSection() {
             }`}
           />
         ))}
+      </div>
+
+      <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+        <Link
+          to="/work"
+          className="inline-flex items-center gap-1.5 rounded-full border border-foreground/10 bg-card/50 backdrop-blur px-4 py-2 text-xs sm:text-sm font-medium text-foreground hover:border-primary/40 hover:text-primary transition-colors"
+        >
+          <Smartphone size={14} className="text-primary" />
+          Flagship Apps
+          <ArrowRight size={13} />
+        </Link>
+        <Link
+          to="/methods"
+          className="inline-flex items-center gap-1.5 rounded-full border border-foreground/10 bg-card/50 backdrop-blur px-4 py-2 text-xs sm:text-sm font-medium text-foreground hover:border-primary/40 hover:text-primary transition-colors"
+        >
+          <BookOpen size={14} className="text-primary" />
+          Methods &amp; Tutorials
+          <ArrowRight size={13} />
+        </Link>
       </div>
     </section>
   );

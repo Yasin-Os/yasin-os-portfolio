@@ -9,7 +9,10 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as WorkRouteImport } from './routes/work'
+import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
 import { Route as MyWorkRouteImport } from './routes/my-work'
+import { Route as MethodsRouteImport } from './routes/methods'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as AdminRouteImport } from './routes/admin'
@@ -17,9 +20,24 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ApiPublicOgRouteImport } from './routes/api/public/og'
 
+const WorkRoute = WorkRouteImport.update({
+  id: '/work',
+  path: '/work',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RssDotxmlRoute = RssDotxmlRouteImport.update({
+  id: '/rss.xml',
+  path: '/rss.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MyWorkRoute = MyWorkRouteImport.update({
   id: '/my-work',
   path: '/my-work',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MethodsRoute = MethodsRouteImport.update({
+  id: '/methods',
+  path: '/methods',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -59,7 +77,10 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRoute
   '/contact': typeof ContactRoute
   '/login': typeof LoginRoute
+  '/methods': typeof MethodsRoute
   '/my-work': typeof MyWorkRoute
+  '/rss.xml': typeof RssDotxmlRoute
+  '/work': typeof WorkRoute
   '/api/public/og': typeof ApiPublicOgRoute
 }
 export interface FileRoutesByTo {
@@ -68,7 +89,10 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminRoute
   '/contact': typeof ContactRoute
   '/login': typeof LoginRoute
+  '/methods': typeof MethodsRoute
   '/my-work': typeof MyWorkRoute
+  '/rss.xml': typeof RssDotxmlRoute
+  '/work': typeof WorkRoute
   '/api/public/og': typeof ApiPublicOgRoute
 }
 export interface FileRoutesById {
@@ -78,7 +102,10 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/contact': typeof ContactRoute
   '/login': typeof LoginRoute
+  '/methods': typeof MethodsRoute
   '/my-work': typeof MyWorkRoute
+  '/rss.xml': typeof RssDotxmlRoute
+  '/work': typeof WorkRoute
   '/api/public/og': typeof ApiPublicOgRoute
 }
 export interface FileRouteTypes {
@@ -89,7 +116,10 @@ export interface FileRouteTypes {
     | '/admin'
     | '/contact'
     | '/login'
+    | '/methods'
     | '/my-work'
+    | '/rss.xml'
+    | '/work'
     | '/api/public/og'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -98,7 +128,10 @@ export interface FileRouteTypes {
     | '/admin'
     | '/contact'
     | '/login'
+    | '/methods'
     | '/my-work'
+    | '/rss.xml'
+    | '/work'
     | '/api/public/og'
   id:
     | '__root__'
@@ -107,7 +140,10 @@ export interface FileRouteTypes {
     | '/admin'
     | '/contact'
     | '/login'
+    | '/methods'
     | '/my-work'
+    | '/rss.xml'
+    | '/work'
     | '/api/public/og'
   fileRoutesById: FileRoutesById
 }
@@ -117,17 +153,41 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   ContactRoute: typeof ContactRoute
   LoginRoute: typeof LoginRoute
+  MethodsRoute: typeof MethodsRoute
   MyWorkRoute: typeof MyWorkRoute
+  RssDotxmlRoute: typeof RssDotxmlRoute
+  WorkRoute: typeof WorkRoute
   ApiPublicOgRoute: typeof ApiPublicOgRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/work': {
+      id: '/work'
+      path: '/work'
+      fullPath: '/work'
+      preLoaderRoute: typeof WorkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rss.xml': {
+      id: '/rss.xml'
+      path: '/rss.xml'
+      fullPath: '/rss.xml'
+      preLoaderRoute: typeof RssDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/my-work': {
       id: '/my-work'
       path: '/my-work'
       fullPath: '/my-work'
       preLoaderRoute: typeof MyWorkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/methods': {
+      id: '/methods'
+      path: '/methods'
+      fullPath: '/methods'
+      preLoaderRoute: typeof MethodsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -181,7 +241,10 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   ContactRoute: ContactRoute,
   LoginRoute: LoginRoute,
+  MethodsRoute: MethodsRoute,
   MyWorkRoute: MyWorkRoute,
+  RssDotxmlRoute: RssDotxmlRoute,
+  WorkRoute: WorkRoute,
   ApiPublicOgRoute: ApiPublicOgRoute,
 }
 export const routeTree = rootRouteImport

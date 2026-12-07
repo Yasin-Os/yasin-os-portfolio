@@ -1,0 +1,73 @@
+[
+  {
+    "slug": "mycloud",
+    "name": "MyCloud",
+    "tagline": "Telegram Cloud Storage App",
+    "problemSolution": "Phone storage fills up quickly — turns your Telegram Cloud into a personal backup drive with auto-backup and PIN lock.",
+    "stack": ["Kotlin", "Jetpack Compose", "Android", "Telegram Cloud"],
+    "screenshot": {
+      "src": null,
+      "alt": "MyCloud Android app screenshot",
+      "placeholderLabel": "Placeholder screenshot — real MyCloud screenshot not yet in this repo"
+    },
+    "link": {
+      "href": "https://ইয়াসিন.পাতা.বাংলা/",
+      "label": "ইয়াসিন.পাতা.বাংলা",
+      "isPlaceholder": false
+    },
+    "repoUrl": "https://github.com/Yasin-Os/teledrive"
+  },
+  {
+    "slug": "prostrem",
+    "name": "ProStrem",
+    "tagline": "Streaming Browser App",
+    "problemSolution": "Mobile streaming sites are cluttered with pop-ups — brings multi-site browsing, built-in ad-blocking, and HLS/MP4 downloading into one Android app.",
+    "stack": ["Java", "Android WebView", "HLS / m3u8", "ControlD DNS"],
+    "screenshot": {
+      "src": null,
+      "alt": "ProStrem Android app screenshot",
+      "placeholderLabel": "Placeholder screenshot — real ProStrem screenshot not yet in this repo"
+    },
+    "link": {
+      "href": "https://prostream.asf.sale",
+      "label": "prostream.asf.sale",
+      "isPlaceholder": false
+    },
+    "repoUrl": "https://github.com/Yasin-Os/ProStrem"
+  },
+  {
+    "slug": "playora",
+    "name": "Playora",
+    "tagline": "Video + Audio Player App",
+    "problemSolution": "Most mobile players split video and music across ad-heavy apps — combines offline video, background audio playback, and photo viewing in one clean Media3 app.",
+    "stack": ["Kotlin", "Jetpack Compose", "Media3 (ExoPlayer)", "Coil"],
+    "screenshot": {
+      "src": null,
+      "alt": "Playora Android app screenshot",
+      "placeholderLabel": "Placeholder screenshot — real Playora screenshot not yet in this repo"
+    },
+    "link": {
+      "href": "https://github.com/Yasin-Os/playora",
+      "label": "github.com/Yasin-Os/playora",
+      "isPlaceholder": false
+    },
+    "repoUrl": "https://github.com/Yasin-Os/playora"
+  },
+  {
+    "slug": "family-youtube",
+    "name": "Family YouTube App",
+    "tagline": "Whitelist-Only Islamic Video App",
+    "problemSolution": "Open video feeds expose families to unwanted recommendations — a whitelist-only Islamic YouTube-like app where only approved channels and videos appear.",
+    "stack": ["Android", "Kotlin", "Whitelist Curated Feed"],
+    "screenshot": {
+      "src": null,
+      "alt": "Family YouTube app screenshot",
+      "placeholderLabel": "Placeholder screenshot — real Family YouTube screenshot not yet in this repo"
+    },
+    "link": {
+      "href": null,
+      "label": "Link placeholder — public URL not yet in this repo",
+      "isPlaceholder": true
+    }
+  }
+]
