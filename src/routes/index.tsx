@@ -1,7 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import Autoplay from "embla-carousel-autoplay";
 import { supabase } from "@/integrations/supabase/client";
+import { PROFILE_FALLBACK, PROFILE_QUERY_KEY, fetchProfile, fetchProfileOg, type Profile } from "@/lib/profile";
 import { VisualJourney } from "@/components/VisualJourney";
 import { GetInTouch } from "@/components/GetInTouch";
 import { SocialLinks } from "@/components/SocialLinks";
@@ -14,11 +16,8 @@ import defaultAvatar from "@/assets/default-avatar.png";
 
 export const Route = createFileRoute("/")({
   loader: async () => {
-    const { data } = await supabase
-      .from("profile")
-      .select("og_title, og_description, og_image, avatar_url")
-      .limit(1)
-      .maybeSingle();
+    // Falls back to src/data/profile-fallback.json only if the Supabase fetch fails.
+    const data = await fetchProfileOg();
     const fallbackImg =
       "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/dc22ae3c-5d56-4490-aa63-2b9e34fa8f3c/id-preview-f844324e--41c6e9a7-e19e-4b74-b3b8-6e604c679875.lovable.app-1778492174548.png";
     return {
@@ -61,31 +60,19 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-type Profile = {
-  name: string;
-  title: string | null;
-  bio: string | null;
-  avatar_url: string | null;
-  typing_arabic: string;
-  typing_bangla: string;
-  who_focus: string;
-  who_personality: string;
-  who_favourite_book: string;
-  who_interests: string[];
-};
-
 function Index() {
-  const [profile, setProfile] = useState<Profile | null>(null);
+  const profileQuery = useQuery({
+    queryKey: PROFILE_QUERY_KEY,
+    queryFn: fetchProfile,
+    staleTime: 5 * 60 * 1000, // 5 minutes
+    retry: 1,
+  });
+  // Static fallback ONLY when the Supabase fetch failed (e.g. free-tier project paused).
+  const profile: Profile | null = profileQuery.data ?? (profileQuery.isError ? PROFILE_FALLBACK : null);
   const [contactHref, setContactHref] = useState<string | null>(null);
   useScrollReveal();
 
   useEffect(() => {
-    supabase
-      .from("profile")
-      .select("name, title, bio, avatar_url, typing_arabic, typing_bangla, who_focus, who_personality, who_favourite_book, who_interests")
-      .limit(1)
-      .maybeSingle()
-      .then(({ data }) => { if (data) setProfile(data as Profile); });
     supabase
       .from("contact_entries")
       .select("href")
