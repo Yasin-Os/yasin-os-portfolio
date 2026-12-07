@@ -1,28 +1,25 @@
 import { useEffect, useRef, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import Autoplay from "embla-carousel-autoplay";
-import { supabase } from "@/integrations/supabase/client";
 import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/components/ui/carousel";
+import { ResponsivePicture } from "@/components/ResponsivePicture";
+import { GALLERY_QUERY_KEY, fetchGalleryImages } from "@/lib/gallery";
 import { ImageIcon } from "lucide-react";
-
-type Img = { id: string; image_url: string; caption: string | null };
 
 /**
  * Visual Journey — photo carousel rendered below the My Work title.
  * Admin manages photos from the admin panel (gallery_images table).
  */
 export function VisualJourney() {
-  const [images, setImages] = useState<Img[]>([]);
+  const { data: images = [] } = useQuery({
+    queryKey: GALLERY_QUERY_KEY,
+    queryFn: fetchGalleryImages,
+    staleTime: 5 * 60 * 1000, // 5 minutes
+    retry: 1,
+  });
   const [api, setApi] = useState<CarouselApi>();
   const [selected, setSelected] = useState(0);
   const autoplay = useRef(Autoplay({ delay: 3500, stopOnInteraction: false, stopOnMouseEnter: true }));
-
-  useEffect(() => {
-    supabase
-      .from("gallery_images")
-      .select("id, image_url, caption")
-      .order("sort_order")
-      .then(({ data }) => setImages((data as Img[]) ?? []));
-  }, []);
 
   useEffect(() => {
     if (!api) return;
@@ -52,14 +49,15 @@ export function VisualJourney() {
         className="w-full max-w-md mx-auto"
       >
         <CarouselContent>
-          {images.map((img, idx) => (
+          {images.map((img) => (
             <CarouselItem key={img.id}>
               <figure className="relative aspect-[4/5] rounded-3xl overflow-hidden glass shadow-[var(--shadow-glow)]">
-                <img
+                <ResponsivePicture
                   src={img.image_url}
+                  slot="gallery"
                   alt={img.caption || "Visual journey photo"}
-                  loading={idx === 0 ? "eager" : "lazy"}
-                  fetchPriority={idx === 0 ? "high" : "auto"}
+                  loading="lazy"
+                  fetchPriority="auto"
                   decoding="async"
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 hover:scale-[1.03]"
                 />

@@ -1,5 +1,11 @@
 import { useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { CACHE_CONTROL_IMMUTABLE_SECONDS } from "@/lib/media";
+import {
+  buildOptimizedStoragePath,
+  optimizeImageForUpload,
+  slotForUploadFolder,
+} from "@/lib/image-optimize";
 import { toast } from "sonner";
 import { Upload, Loader2 } from "lucide-react";
 
@@ -16,7 +22,7 @@ type Props = {
   className?: string;
 };
 
-/** Direct gallery / file upload to the public "media" Lovable Cloud Storage bucket. */
+/** Direct gallery / file upload to the public "media" storage bucket (pre-sizes photos to WebP). */
 export function MediaUploader({ folder, accept = "*", previewUrl, onUploaded, label = "Upload from gallery", className = "" }: Props) {
   const inputRef = useRef<HTMLInputElement | null>(null);
   const [busy, setBusy] = useState(false);
@@ -28,20 +34,30 @@ export function MediaUploader({ folder, accept = "*", previewUrl, onUploaded, la
     e.target.value = ""; // allow re-picking same file
     if (!file) return;
     setBusy(true);
-    const safeName = file.name.replace(/[^\w.\-]+/g, "_");
-    const path = `${folder}/${Date.now()}_${safeName}`;
-    const { error } = await supabase.storage.from("media").upload(path, file, {
-      upsert: false,
-      contentType: file.type || undefined,
-    });
-    setBusy(false);
-    if (error) {
-      toast.error(error.message);
-      return;
+    try {
+      const optimized = await optimizeImageForUpload(file, slotForUploadFolder(folder));
+      const payload: Blob | File = optimized ? optimized.blob : file;
+      const contentType = optimized ? optimized.contentType : file.type || undefined;
+      const path = optimized
+        ? buildOptimizedStoragePath(folder, file.name, optimized.extension)
+        : `${folder}/${Date.now()}_${file.name.replace(/[^\w.\-]+/g, "_")}`;
+
+      const { error } = await supabase.storage.from("media").upload(path, payload, {
+        upsert: false,
+        contentType,
+        // Timestamped unique path: safe for 1-year browser/CDN caching (replaces 3600s default).
+        cacheControl: CACHE_CONTROL_IMMUTABLE_SECONDS,
+      });
+      if (error) {
+        toast.error(error.message);
+        return;
+      }
+      const { data: pub } = supabase.storage.from("media").getPublicUrl(path);
+      onUploaded(pub.publicUrl, file);
+      toast.success("Uploaded");
+    } finally {
+      setBusy(false);
     }
-    const { data: pub } = supabase.storage.from("media").getPublicUrl(path);
-    onUploaded(pub.publicUrl, file);
-    toast.success("Uploaded");
   };
 
   const isImage = previewUrl && /\.(png|jpe?g|webp|gif|avif|svg)(\?|$)/i.test(previewUrl);

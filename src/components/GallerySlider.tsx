@@ -1,18 +1,17 @@
 import { useEffect, useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
+import { useQuery } from "@tanstack/react-query";
+import { ResponsivePicture } from "@/components/ResponsivePicture";
+import { GALLERY_QUERY_KEY, fetchGalleryImages } from "@/lib/gallery";
 
 /** Auto-rotating image gallery — fades between images every 3s. */
 export function GallerySlider() {
-  const [images, setImages] = useState<{ id: string; image_url: string; caption: string | null }[]>([]);
+  const { data: images = [] } = useQuery({
+    queryKey: GALLERY_QUERY_KEY,
+    queryFn: fetchGalleryImages,
+    staleTime: 5 * 60 * 1000, // 5 minutes
+    retry: 1,
+  });
   const [idx, setIdx] = useState(0);
-
-  useEffect(() => {
-    supabase
-      .from("gallery_images")
-      .select("id, image_url, caption")
-      .order("sort_order")
-      .then(({ data }) => setImages(data ?? []));
-  }, []);
 
   useEffect(() => {
     if (images.length <= 1) return;
@@ -27,11 +26,13 @@ export function GallerySlider() {
   return (
     <div className="relative aspect-[16/10] rounded-3xl overflow-hidden glass">
       {images.map((img, i) => (
-        <img
+        <ResponsivePicture
           key={img.id}
           src={img.image_url}
+          slot="gallery-wide"
           alt={img.caption || `Gallery image ${i + 1}`}
           loading={i === 0 ? "eager" : "lazy"}
+          decoding="async"
           className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out ${
             i === idx ? "opacity-100" : "opacity-0"
           }`}

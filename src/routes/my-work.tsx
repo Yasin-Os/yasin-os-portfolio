@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
+import { ResponsivePicture } from "@/components/ResponsivePicture";
 import { Globe, Smartphone, Palette, Video, Music, Box, ExternalLink, Sparkles, GraduationCap, BookOpen } from "lucide-react";
 
 const CATEGORY_KEYS = ["all", "website", "app", "graphic", "video", "audio", "ai", "tutorial", "islam", "other"] as const;
@@ -134,7 +135,18 @@ function WorkCard({ work }: { work: Work }) {
       return (
         <div className="w-full h-full flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-emerald-500/20 to-teal-500/20 text-emerald-500 p-4">
           {imageSrc ? (
-            <img src={imageSrc} alt={work.title} className="w-20 h-20 rounded-full object-cover" />
+            <ResponsivePicture
+              src={imageSrc}
+              slot="work"
+              alt={work.title}
+              width={80}
+              height={80}
+              sizes="80px"
+              loading="lazy"
+              decoding="async"
+              pictureClassName="block w-20 h-20"
+              className="w-20 h-20 rounded-full object-cover"
+            />
           ) : (
             <Music size={48} />
           )}
@@ -143,7 +155,16 @@ function WorkCard({ work }: { work: Work }) {
       );
     }
     if (imageSrc) {
-      return <img src={imageSrc} alt={work.title} loading="lazy" className="w-full h-full object-cover" />;
+      return (
+        <ResponsivePicture
+          src={imageSrc}
+          slot="work"
+          alt={work.title}
+          loading="lazy"
+          decoding="async"
+          className="w-full h-full object-cover"
+        />
+      );
     }
     return (
       <div className="w-full h-full flex items-center justify-center text-muted-foreground">

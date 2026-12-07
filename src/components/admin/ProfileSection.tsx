@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { PROFILE_QUERY_KEY } from "@/lib/profile";
+import { DEFAULT_AVATAR_SOURCES } from "@/lib/default-avatar";
+import { ResponsivePicture } from "@/components/ResponsivePicture";
 import { toast } from "sonner";
 import { Camera, Trash2 } from "lucide-react";
-import defaultAvatar from "@/assets/default-avatar.png";
 import { AvatarCropper } from "./AvatarCropper";
 
 type Profile = { id: string; name: string; title: string; bio: string; avatar_url: string | null; typing_arabic: string; typing_bangla: string; who_focus: string; who_personality: string; who_favourite_book: string; who_interests: string[]; };
@@ -20,6 +23,7 @@ export function Field({ label, children, hint }: { label: string; children: Reac
 }
 
 export function ProfileSection() {
+  const queryClient = useQueryClient();
   const [p, setP] = useState<Profile | null>(null);
   const [saving, setSaving] = useState(false);
   const [cropSrc, setCropSrc] = useState<string | null>(null);
@@ -33,14 +37,29 @@ export function ProfileSection() {
     setSaving(true);
     const { error } = await supabase.from("profile").update({ ...p, updated_at: new Date().toISOString() }).eq("id", p.id);
     setSaving(false);
-    if (error) toast.error(error.message); else toast.success("Profile saved successfully");
+    if (error) toast.error(error.message);
+    else {
+      await queryClient.invalidateQueries({ queryKey: PROFILE_QUERY_KEY });
+      toast.success("Profile saved successfully");
+    }
   };
 
   return (
     <div className="space-y-8 pb-10">
       <div className="flex flex-col items-center gap-4 bg-muted/30 p-6 rounded-3xl border border-foreground/5">
         <div className="relative group cursor-pointer" onClick={() => fileRef.current?.click()}>
-          <img src={p.avatar_url || defaultAvatar} alt="Profile" className="w-32 h-32 rounded-full object-cover border-4 border-background shadow-xl group-hover:scale-105 transition-transform" loading="lazy" />
+          <ResponsivePicture
+            src={p.avatar_url || DEFAULT_AVATAR_SOURCES}
+            slot="avatar"
+            alt="Profile"
+            width={128}
+            height={128}
+            sizes="128px"
+            loading="lazy"
+            decoding="async"
+            pictureClassName="block w-32 h-32"
+            className="w-32 h-32 rounded-full object-cover border-4 border-background shadow-xl group-hover:scale-105 transition-transform"
+          />
           <div className="absolute inset-0 bg-black/40 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
             <Camera className="text-white" size={24} />
           </div>

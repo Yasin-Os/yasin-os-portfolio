@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { GALLERY_QUERY_KEY } from "@/lib/gallery";
 import { toast } from "sonner";
 import { Plus, Trash2, X } from "lucide-react";
 import { MediaUploader } from "./MediaUploader";
@@ -9,6 +11,7 @@ type Img = { id: string; image_url: string; caption: string | null; sort_order: 
 
 /** Admin section — manages the Visual Journey gallery (gallery_images). */
 export function GallerySection() {
+  const queryClient = useQueryClient();
   const [items, setItems] = useState<Img[]>([]);
   const [adding, setAdding] = useState<{ image_url: string; caption: string } | null>(null);
 
@@ -25,6 +28,7 @@ export function GallerySection() {
     if (!confirm("Remove this photo?")) return;
     const { error } = await supabase.from("gallery_images").delete().eq("id", id);
     if (error) return toast.error(error.message);
+    await queryClient.invalidateQueries({ queryKey: GALLERY_QUERY_KEY });
     toast.success("Removed");
     load();
   };
@@ -37,6 +41,7 @@ export function GallerySection() {
       sort_order: items.length,
     });
     if (error) return toast.error(error.message);
+    await queryClient.invalidateQueries({ queryKey: GALLERY_QUERY_KEY });
     toast.success("Added");
     setAdding(null);
     load();
