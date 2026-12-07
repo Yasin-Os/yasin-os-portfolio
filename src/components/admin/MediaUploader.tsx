@@ -33,6 +33,9 @@ export function MediaUploader({ folder, accept = "*", previewUrl, onUploaded, la
     const { error } = await supabase.storage.from("media").upload(path, file, {
       upsert: false,
       contentType: file.type || undefined,
+      // Long browser/CDN cache: upload paths are timestamped + unique, so a
+      // 1-year TTL can never serve stale content. (Supabase default is 3600s.)
+      cacheControl: "31536000",
     });
     setBusy(false);
     if (error) {
