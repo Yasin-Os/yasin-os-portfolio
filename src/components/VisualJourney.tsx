@@ -46,12 +46,12 @@ export function VisualJourney() {
         setApi={setApi}
         opts={{ align: "center", loop: true }}
         plugins={[autoplay.current]}
-        className="w-full max-w-md mx-auto"
+        className="w-full max-w-md mx-auto lift-room"
       >
         <CarouselContent>
           {images.map((img) => (
             <CarouselItem key={img.id}>
-              <figure className="relative aspect-[4/5] rounded-3xl overflow-hidden glass shadow-[var(--shadow-glow)]">
+              <figure className="relative aspect-[4/5] rounded-3xl overflow-hidden glass shadow-[var(--shadow-glow)] media-lift">
                 <ResponsivePicture
                   src={img.image_url}
                   slot="gallery"
@@ -59,7 +59,7 @@ export function VisualJourney() {
                   loading="lazy"
                   fetchPriority="auto"
                   decoding="async"
-                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+                  className="absolute inset-0 w-full h-full object-cover media-zoom"
                 />
                 {img.caption && (
                   <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent text-white text-sm p-4">

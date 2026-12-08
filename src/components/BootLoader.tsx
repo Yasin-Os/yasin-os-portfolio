@@ -45,7 +45,7 @@ export function BootLoader({ onDone }: { onDone: () => void }) {
   const color = phase === 0 ? GREEN : PINK;
 
   return (
-    <div aria-hidden className={`fixed inset-0 z-[9999] flex items-center justify-center bg-background transition-opacity duration-700 ${leaving ? "opacity-0" : "opacity-100"}`}>
+    <div aria-hidden className={`boot-overlay fixed inset-0 z-[9999] flex items-center justify-center bg-background transition-opacity duration-700 ${leaving ? "opacity-0" : "opacity-100"}`}>
       <div className="pointer-events-none absolute inset-0 transition-colors duration-700" style={{ background: `radial-gradient(circle at 50% 50%, ${color}26 0%, transparent 55%)` }} />
       {!reduced && (
         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">

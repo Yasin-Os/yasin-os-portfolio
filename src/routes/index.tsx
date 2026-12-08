@@ -103,8 +103,8 @@ function Index() {
       {/* HERO */}
       <section className="section-frame section-tint-1 min-h-[92vh] flex flex-col items-center justify-center text-center px-4 py-8 mx-auto max-w-4xl">
         <SectionOrbs colors={["hsl(244 80% 65% / 0.28)", "hsl(280 75% 65% / 0.24)", "hsl(210 85% 65% / 0.22)"]} />
-        <div className="relative animate-scale-in">
-          <div className="absolute -inset-8 rounded-full bg-gradient-to-br from-primary/30 to-accent/30 blur-3xl" />
+        <div className="relative hero-enter hero-enter-avatar">
+          <div className="absolute -inset-8 rounded-full bg-gradient-to-br from-primary/30 to-accent/30 blur-3xl glow-breathe" />
           <div className="relative w-60 h-60 sm:w-72 sm:h-72 lg:w-80 lg:h-80 rounded-full overflow-hidden glow-ring animate-float">
             <ResponsivePicture
               src={avatar}
@@ -119,7 +119,7 @@ function Index() {
             />
           </div>
 
-          <div dir="rtl" lang="ar" className="absolute top-3 -right-6 sm:-right-14 lg:-right-20 z-10 animate-fade-up">
+          <div dir="rtl" lang="ar" className="absolute top-3 -right-6 sm:-right-14 lg:-right-20 z-10 hero-enter hero-d1">
             <div className="salam-bubble relative rounded-2xl rounded-bl-sm bg-gradient-to-br from-primary to-accent text-primary-foreground px-4 py-2 text-sm sm:text-base font-semibold shadow-[var(--shadow-glow)] rotate-[-2deg]">
               السلام عليكم
               <span className="absolute -left-1.5 bottom-3 w-3 h-3 rotate-45 bg-primary" />
@@ -127,19 +127,19 @@ function Index() {
           </div>
         </div>
 
-        <div className="mt-6 animate-fade-up">
+        <div className="mt-6 hero-enter hero-d2">
           <span className="inline-block rounded-full border border-primary/40 px-5 py-1.5 text-xs sm:text-sm font-semibold tracking-[0.2em] text-primary uppercase">
             {badge}
           </span>
         </div>
 
-        <h1 className="mt-5 text-4xl sm:text-5xl lg:text-6xl font-serif font-bold tracking-tight animate-fade-up">
+        <h1 className="mt-5 text-4xl sm:text-5xl lg:text-6xl font-serif font-bold tracking-tight hero-enter hero-d3">
           <span className="text-foreground">{firstName}{lastName && " "}</span>
           {lastName && <span className="text-primary">{lastName}</span>}
         </h1>
 
 
-        <div className="mt-4 max-w-2xl w-full animate-fade-up">
+        <div className="mt-4 max-w-2xl w-full hero-enter hero-d4">
           <TypingCycle
             phrases={[
               { text: profile?.typing_arabic ?? "اَللّٰهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا", dir: "rtl", lang: "ar", className: "font-medium" },
@@ -148,7 +148,7 @@ function Index() {
           />
         </div>
 
-        <div className="mt-6 w-full flex flex-col gap-3 animate-fade-up">
+        <div className="mt-6 w-full flex flex-col gap-3 hero-enter hero-d5">
           <a
             href={contactHref || "/contact"}
             target={contactHref ? "_blank" : undefined}
@@ -267,7 +267,7 @@ function MyWorkSection() {
         setApi={setApi}
         opts={{ align: "center", loop: true }}
         plugins={[autoplay.current]}
-        className="w-full max-w-sm sm:max-w-md mx-auto"
+        className="w-full max-w-sm sm:max-w-md mx-auto lift-room"
       >
         <CarouselContent>
           {WORK_ITEMS.map(({ title, category, Icon, accent, iconColor }) => (
@@ -275,7 +275,7 @@ function MyWorkSection() {
               <Link
                 to="/my-work"
                 search={{ category }}
-                className={`relative block rounded-2xl border border-foreground/10 bg-gradient-to-br ${accent} backdrop-blur p-5 shadow-[var(--shadow-soft)] flex flex-col items-center justify-center gap-3 aspect-square hover:border-primary/40 hover:scale-[1.03] transition-all`}
+                className={`relative block rounded-2xl border border-foreground/10 bg-gradient-to-br ${accent} backdrop-blur p-5 shadow-[var(--shadow-soft)] flex flex-col items-center justify-center gap-3 aspect-square hover:border-primary/40 work-card`}
               >
                 <div className={`rounded-full bg-background/60 p-3.5 ${iconColor}`}>
                   <Icon className="h-8 w-8 sm:h-9 sm:w-9" strokeWidth={1.75} />
