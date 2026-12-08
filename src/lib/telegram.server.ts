@@ -1,4 +1,5 @@
-// Server-only Telegram Bot API helpers for the publishing pipeline.
+// Server-only Telegram Bot API helpers for the publishing pipeline
+// ("Tele Master" bot, @my_prothombot, ID 8497809487 -> "Make Idea" channel via TELEGRAM_CHANNEL).
 // SECURITY: Uses Telegram Bot API exclusively — NEVER uses MTProto or MyCloud's user session.
 // NEVER include TELEGRAM_BOT_TOKEN in URLs returned to clients, logs, or error messages.
 

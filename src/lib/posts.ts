@@ -1,6 +1,6 @@
 import { supabase } from "@/integrations/supabase/client";
 
-/** Display names only — actual bot token and channel handle/ID come from server env vars. */
+/** Display names (bot: Tele Master / @my_prothombot, ID 8497809487; channel handle/ID comes from TELEGRAM_CHANNEL env var). */
 export const TELEGRAM_BOT_DISPLAY_NAME = "Tele Master";
 export const TELEGRAM_CHANNEL_DISPLAY_NAME = "Make Idea";
 

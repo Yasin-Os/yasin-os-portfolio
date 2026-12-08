@@ -1,7 +1,11 @@
 # Telegram Publishing Pipeline
 
-Automatically publish posts from the **Make Idea** Telegram channel to [`/posts`](https://yasin.bro.bd/posts) using the **Tele Master** bot via the official **Telegram Bot API**.
+Automatically publish posts from the **Make Idea** Telegram channel to [`/posts`](https://yasin.bro.bd/posts) using the **Tele Master** bot (`@my_prothombot`, bot ID `8497809487`) via the official **Telegram Bot API**.
 
+> **Pipeline Identity:**
+> - **Bot:** Tele Master (`@my_prothombot`, ID `8497809487`) — webhook is currently empty (unregistered until Step 4 below).
+> - **Channel:** Make Idea — handle/ID is read from the `TELEGRAM_CHANNEL` environment variable (not hardcoded).
+>
 > **Security note:** This pipeline uses the **Telegram Bot API** exclusively. It never uses MTProto or MyCloud's user session, and `TELEGRAM_BOT_TOKEN` is never exposed in any client bundle, page HTML, or media URL.
 
 ---
@@ -29,13 +33,13 @@ This creates:
 
 ---
 
-## Step 2: Add "Tele Master" as Admin of "Make Idea"
+## Step 2: Add "Tele Master" (`@my_prothombot`) as Admin of "Make Idea"
 
 Telegram only delivers `channel_post` webhook updates to bots that are administrators of the channel:
 
 1. Open the **Make Idea** channel in Telegram.
 2. Go to **Channel Info → Administrators → Add Admin**.
-3. Search for your **Tele Master** bot and add it as an administrator.
+3. Search for `@my_prothombot` (**Tele Master**, ID `8497809487`) and add it as an administrator.
 4. Minimum required permission: **Post Messages** (or channel read/admin access so Telegram dispatches `channel_post` updates to the bot).
 
 ---
@@ -48,7 +52,7 @@ Add these environment variables in **Vercel → Project Settings → Environment
 
 | Variable | Description | Example |
 | --- | --- | --- |
-| `TELEGRAM_BOT_TOKEN` | Bot token from `@BotFather` for **Tele Master** (server-only, never `VITE_`-prefixed) | `123456789:AA...` |
+| `TELEGRAM_BOT_TOKEN` | Bot token from `@BotFather` for **Tele Master** (`@my_prothombot`, ID `8497809487`) — server-only, never `VITE_`-prefixed | `123456789:AA...` |
 | `TELEGRAM_WEBHOOK_SECRET` | Random secret sent by Telegram in `X-Telegram-Bot-Api-Secret-Token` (1–256 chars, `A-Za-z0-9_-`) | Generate with `openssl rand -hex 32` |
 | `TELEGRAM_CHANNEL` | **Make Idea** channel public handle (`@handle` or `handle`) **or** numeric channel ID (`-100...`) | `@your_channel_handle` or `-1001234567890` |
 | `SUPABASE_URL` | Your Supabase project URL (already required by `supabaseAdmin`) | `https://xxxx.supabase.co` |

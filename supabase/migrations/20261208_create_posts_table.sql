@@ -1,4 +1,4 @@
--- Step 6: Telegram publishing pipeline ("Tele Master" bot -> "Make Idea" channel -> Supabase)
+-- Step 6: Telegram publishing pipeline ("Tele Master" bot, @my_prothombot, ID 8497809487 -> "Make Idea" channel -> Supabase)
 -- Public read-only via RLS; inserts/updates happen exclusively through the server webhook route
 -- (/api/telegram/webhook) using the Supabase service_role key.
 

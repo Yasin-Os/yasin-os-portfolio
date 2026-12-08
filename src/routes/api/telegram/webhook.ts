@@ -11,7 +11,8 @@ import {
 } from "@/lib/telegram.server";
 
 /**
- * Telegram Bot API webhook receiver for the "Make Idea" channel ("Tele Master" bot).
+ * Telegram Bot API webhook receiver for the "Make Idea" channel
+ * ("Tele Master" bot, @my_prothombot, ID 8497809487).
  * - Verifies `X-Telegram-Bot-Api-Secret-Token` against `TELEGRAM_WEBHOOK_SECRET`.
  * - Filters incoming `channel_post` / `edited_channel_post` updates to `TELEGRAM_CHANNEL`.
  * - Uses Supabase service role key (`supabaseAdmin`) for writes; browser has read-only RLS.
