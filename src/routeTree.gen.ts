@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as WorkRouteImport } from './routes/work'
 import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
+import { Route as PostsRouteImport } from './routes/posts'
 import { Route as MyWorkRouteImport } from './routes/my-work'
 import { Route as MethodsRouteImport } from './routes/methods'
 import { Route as LoginRouteImport } from './routes/login'
@@ -18,6 +19,8 @@ import { Route as ContactRouteImport } from './routes/contact'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiTelegramWebhookRouteImport } from './routes/api/telegram/webhook'
+import { Route as ApiTelegramMediaRouteImport } from './routes/api/telegram/media'
 import { Route as ApiPublicOgRouteImport } from './routes/api/public/og'
 
 const WorkRoute = WorkRouteImport.update({
@@ -28,6 +31,11 @@ const WorkRoute = WorkRouteImport.update({
 const RssDotxmlRoute = RssDotxmlRouteImport.update({
   id: '/rss.xml',
   path: '/rss.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PostsRoute = PostsRouteImport.update({
+  id: '/posts',
+  path: '/posts',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MyWorkRoute = MyWorkRouteImport.update({
@@ -65,6 +73,16 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiTelegramWebhookRoute = ApiTelegramWebhookRouteImport.update({
+  id: '/api/telegram/webhook',
+  path: '/api/telegram/webhook',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTelegramMediaRoute = ApiTelegramMediaRouteImport.update({
+  id: '/api/telegram/media',
+  path: '/api/telegram/media',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicOgRoute = ApiPublicOgRouteImport.update({
   id: '/api/public/og',
   path: '/api/public/og',
@@ -79,9 +97,12 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/methods': typeof MethodsRoute
   '/my-work': typeof MyWorkRoute
+  '/posts': typeof PostsRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/work': typeof WorkRoute
   '/api/public/og': typeof ApiPublicOgRoute
+  '/api/telegram/media': typeof ApiTelegramMediaRoute
+  '/api/telegram/webhook': typeof ApiTelegramWebhookRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -91,9 +112,12 @@ export interface FileRoutesByTo {
   '/login': typeof LoginRoute
   '/methods': typeof MethodsRoute
   '/my-work': typeof MyWorkRoute
+  '/posts': typeof PostsRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/work': typeof WorkRoute
   '/api/public/og': typeof ApiPublicOgRoute
+  '/api/telegram/media': typeof ApiTelegramMediaRoute
+  '/api/telegram/webhook': typeof ApiTelegramWebhookRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -104,9 +128,12 @@ export interface FileRoutesById {
   '/login': typeof LoginRoute
   '/methods': typeof MethodsRoute
   '/my-work': typeof MyWorkRoute
+  '/posts': typeof PostsRoute
   '/rss.xml': typeof RssDotxmlRoute
   '/work': typeof WorkRoute
   '/api/public/og': typeof ApiPublicOgRoute
+  '/api/telegram/media': typeof ApiTelegramMediaRoute
+  '/api/telegram/webhook': typeof ApiTelegramWebhookRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -118,9 +145,12 @@ export interface FileRouteTypes {
     | '/login'
     | '/methods'
     | '/my-work'
+    | '/posts'
     | '/rss.xml'
     | '/work'
     | '/api/public/og'
+    | '/api/telegram/media'
+    | '/api/telegram/webhook'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -130,9 +160,12 @@ export interface FileRouteTypes {
     | '/login'
     | '/methods'
     | '/my-work'
+    | '/posts'
     | '/rss.xml'
     | '/work'
     | '/api/public/og'
+    | '/api/telegram/media'
+    | '/api/telegram/webhook'
   id:
     | '__root__'
     | '/'
@@ -142,9 +175,12 @@ export interface FileRouteTypes {
     | '/login'
     | '/methods'
     | '/my-work'
+    | '/posts'
     | '/rss.xml'
     | '/work'
     | '/api/public/og'
+    | '/api/telegram/media'
+    | '/api/telegram/webhook'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -155,9 +191,12 @@ export interface RootRouteChildren {
   LoginRoute: typeof LoginRoute
   MethodsRoute: typeof MethodsRoute
   MyWorkRoute: typeof MyWorkRoute
+  PostsRoute: typeof PostsRoute
   RssDotxmlRoute: typeof RssDotxmlRoute
   WorkRoute: typeof WorkRoute
   ApiPublicOgRoute: typeof ApiPublicOgRoute
+  ApiTelegramMediaRoute: typeof ApiTelegramMediaRoute
+  ApiTelegramWebhookRoute: typeof ApiTelegramWebhookRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -174,6 +213,13 @@ declare module '@tanstack/react-router' {
       path: '/rss.xml'
       fullPath: '/rss.xml'
       preLoaderRoute: typeof RssDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/posts': {
+      id: '/posts'
+      path: '/posts'
+      fullPath: '/posts'
+      preLoaderRoute: typeof PostsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/my-work': {
@@ -225,6 +271,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/telegram/webhook': {
+      id: '/api/telegram/webhook'
+      path: '/api/telegram/webhook'
+      fullPath: '/api/telegram/webhook'
+      preLoaderRoute: typeof ApiTelegramWebhookRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/telegram/media': {
+      id: '/api/telegram/media'
+      path: '/api/telegram/media'
+      fullPath: '/api/telegram/media'
+      preLoaderRoute: typeof ApiTelegramMediaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/og': {
       id: '/api/public/og'
       path: '/api/public/og'
@@ -243,9 +303,12 @@ const rootRouteChildren: RootRouteChildren = {
   LoginRoute: LoginRoute,
   MethodsRoute: MethodsRoute,
   MyWorkRoute: MyWorkRoute,
+  PostsRoute: PostsRoute,
   RssDotxmlRoute: RssDotxmlRoute,
   WorkRoute: WorkRoute,
   ApiPublicOgRoute: ApiPublicOgRoute,
+  ApiTelegramMediaRoute: ApiTelegramMediaRoute,
+  ApiTelegramWebhookRoute: ApiTelegramWebhookRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

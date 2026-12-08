@@ -65,6 +65,36 @@ export type Database = {
         }
         Relationships: []
       }
+      posts: {
+        Row: {
+          channel: string
+          created_at: string
+          id: string
+          media_file_info: Json | null
+          media_type: string
+          telegram_message_id: number
+          text: string | null
+        }
+        Insert: {
+          channel: string
+          created_at?: string
+          id?: string
+          media_file_info?: Json | null
+          media_type?: string
+          telegram_message_id: number
+          text?: string | null
+        }
+        Update: {
+          channel?: string
+          created_at?: string
+          id?: string
+          media_file_info?: Json | null
+          media_type?: string
+          telegram_message_id?: number
+          text?: string | null
+        }
+        Relationships: []
+      }
       profile: {
         Row: {
           avatar_url: string | null
