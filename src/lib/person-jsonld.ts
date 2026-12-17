@@ -18,8 +18,10 @@ export function buildPersonJsonLd(input?: PersonJsonLdInput): Record<string, unk
     "@context": "https://schema.org",
     "@type": "Person",
     name,
+    alternateName: ["ইয়াসিন", "ইয়াসিন আদনান", "Adnan Yasin", "Yasin Bro"],
     url: "https://yasin.bro.bd/",
     jobTitle: "Android App & Web Developer",
+    knowsAbout: ["Android app development", "Web development", "Portfolio", "Video editing", "Graphics design", "PixelLab", "Islamic design"],
     description,
     ...(input?.image ? { image: input.image } : {}),
     address: {
@@ -28,7 +30,9 @@ export function buildPersonJsonLd(input?: PersonJsonLdInput): Record<string, unk
     },
     sameAs: [
       "https://github.com/Yasin-Os",
+      "https://www.facebook.com/100018025429656",
       "https://ইয়াসিন.পাতা.বাংলা/",
+      "https://my-compressor.asf.run/",
     ],
     mainEntityOfPage: {
       "@type": "WebPage",
